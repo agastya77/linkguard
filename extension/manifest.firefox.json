@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "LinkGuard",
+  "version": "1.0.0",
+  "description": "Flags risky links you click on YouTube, Reddit, Twitter and Prime, and warns before you reopen one. Analysis runs on your own machine.",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "linkguard@localhost"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.reddit.com/*",
+        "*://twitter.com/*",
+        "*://x.com/*",
+        "*://*.primevideo.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "LinkGuard",
+    "default_popup": "popup.html"
+  }
+}

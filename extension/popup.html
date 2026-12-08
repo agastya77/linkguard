@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 300px; margin: 0; padding: 16px; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color: #14201C; background: #DDE4E0; }
+  h1 { font-size: 18px; margin: 0 0 10px; }
+  p { margin: 0 0 4px; }
+  #status.ok { color: #2E6B57; font-weight: 600; }
+  #status.bad { color: #C2301A; font-weight: 600; }
+  #flags.has { color: #C2301A; font-weight: 600; }
+  label { display: grid; gap: 4px; margin: 12px 0 4px; font-size: 13px; color: #52625C; }
+  select { font: inherit; padding: 6px 8px; border: 1.5px solid #14201C; border-radius: 4px; background: #E8EDEA; color: #14201C; }
+  ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: 12px; color: #52625C; }
+  li b { color: #14201C; font-weight: 600; }
+  a { display: inline-block; margin-top: 12px; padding: 7px 12px; border-radius: 4px; background: #14201C; color: #DDE4E0; text-decoration: none; font-weight: 600; }
+  a:focus-visible, select:focus-visible { outline: 3px solid #1F4FD8; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <h1>LinkGuard</h1>
+  <p id="status">Checking analyzer…</p>
+  <p id="flags"></p>
+  <p id="queue"></p>
+  <label id="profile-wrap" hidden>Filter profile
+    <select id="profile"></select>
+  </label>
+  <ul id="models"></ul>
+  <a href="http://localhost:5173" target="_blank" rel="noopener">Open dashboard</a>
+  <script src="popup.js"></script>
+</body>
+</html>
