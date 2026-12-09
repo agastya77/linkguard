@@ -10,21 +10,23 @@ Apps like YouTube decide what to recommend based on what you click and how long 
 
 LinkGuard helps break that cycle. It tells you which links are harmful and why, and stops you before you open them again. Fewer clicks on bad content means the app has less reason to recommend more of it.
 
-How it works
-You click a link. The extension notices and sends it to a small program running on your computer.
-LinkGuard checks it. It looks at:
-the title and description
-the text on the page
-the images on the page
-for videos, what is said in the video (from captions, or by listening to the audio)
-It gives each link a score for things like toxicity, threats, hate speech, explicit images and violence.
-If a score is too high, the link is flagged. You can see every flagged link in the dashboard, along with the exact sentence or image that caused it.
-Next time, you get a warning before the flagged link opens, with a choice to go back or open it anyway.
-You're in control
-Profiles: pick Casual (balanced), Work (strict) or Research (only flags severe content).
-Sliders: make each category stricter or more relaxed.
-Keywords and rules: flag certain words, or always allow sites you trust.
-Feedback: mark flags as right or wrong, and LinkGuard suggests better settings based on your answers.
+How it works <br>
+You click a link. The extension notices and sends it to a small program running on your computer.<br>
+LinkGuard checks it. It looks at:<br>
+the title and description<br>
+the text on the page<br>
+the images on the page<br>
+for videos, what is said in the video (from captions, or by listening to the audio)<br>
+It gives each link a score for things like toxicity, threats, hate speech, explicit images and violence.<br>
+If a score is too high, the link is flagged. You can see every flagged link in the dashboard, along with the exact sentence or image that caused it.<br>
+Next time, you get a warning before the flagged link opens, with a choice to go back or open it anyway.<br>
+
+You're in control<br>
+
+Profiles: pick Casual (balanced), Work (strict) or Research (only flags severe content).<br>
+Sliders: make each category stricter or more relaxed.<br>
+Keywords and rules: flag certain words, or always allow sites you trust.<br>
+Feedback: mark flags as right or wrong, and LinkGuard suggests better settings based on your answers.<br>
 
 The dashboard also shows charts of what got flagged, how accurate LinkGuard has been for you, and a check for whether the model is unfair to certain groups of people.
 ```
