@@ -1,7 +1,32 @@
 # LinkGuard
 
-Local-first browser extension that screens the links you click on YouTube, Reddit, Twitter and Prime Video. It scores the link's text, the rendered page, its images and (for videos) its audio, then shows flagged links in a dashboard with filter profiles, analytics, a bias audit and a transparency report. All analysis runs on your own machine.
+LinkGuard is a browser extension that checks the links you click on YouTube, Reddit, Twitter/X and Prime Video. If a link leads to something harmful, like hate speech, threats, explicit images or graphic violence, LinkGuard flags it. The next time you try to open it, LinkGuard warns you first.
 
+Everything runs on your own computer. Your browsing history never leaves your machine.
+
+Why we built it
+
+Apps like YouTube decide what to recommend based on what you click and how long you watch. So if you click one bad video, even by accident or out of curiosity, the app thinks you liked it and shows you more of the same. Before long, your feed is full of content you never wanted.
+
+LinkGuard helps break that cycle. It tells you which links are harmful and why, and stops you before you open them again. Fewer clicks on bad content means the app has less reason to recommend more of it.
+
+How it works
+You click a link. The extension notices and sends it to a small program running on your computer.
+LinkGuard checks it. It looks at:
+the title and description
+the text on the page
+the images on the page
+for videos, what is said in the video (from captions, or by listening to the audio)
+It gives each link a score for things like toxicity, threats, hate speech, explicit images and violence.
+If a score is too high, the link is flagged. You can see every flagged link in the dashboard, along with the exact sentence or image that caused it.
+Next time, you get a warning before the flagged link opens, with a choice to go back or open it anyway.
+You're in control
+Profiles: pick Casual (balanced), Work (strict) or Research (only flags severe content).
+Sliders: make each category stricter or more relaxed.
+Keywords and rules: flag certain words, or always allow sites you trust.
+Feedback: mark flags as right or wrong, and LinkGuard suggests better settings based on your answers.
+
+The dashboard also shows charts of what got flagged, how accurate LinkGuard has been for you, and a check for whether the model is unfair to certain groups of people.
 ```
 content.js (click / pre-click warning)  ->  background.js (queue in chrome.storage.local)
   -> POST :8000/analyze
