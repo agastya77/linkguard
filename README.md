@@ -1,166 +1,219 @@
-# LinkGuard
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkGuard</title>
+<style>
+  :root {
+    --ink: #14201C;
+    --muted: #52625C;
+    --bg: #F4F6F5;
+    --card: #FFFFFF;
+    --line: #DDE4E0;
+    --accent: #2E6B57;
+    --accent-soft: #E3EFEA;
+    --warn: #C2301A;
+    --code-bg: #14201C;
+    --code-ink: #DDE4E0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 64px; }
 
-LinkGuard is a browser extension that checks the links you click on YouTube, Reddit, Twitter/X and Prime Video. If a link leads to something harmful, like hate speech, threats, explicit images or graphic violence, LinkGuard flags it. The next time you try to open it, LinkGuard warns you first.
+  header {
+    background: var(--ink);
+    color: #F4F6F5;
+    padding: 56px 20px 48px;
+    text-align: center;
+  }
+  header .logo { font-size: 48px; line-height: 1; }
+  header h1 { margin: 12px 0 10px; font-size: 40px; letter-spacing: -0.5px; }
+  header p { margin: 0 auto; max-width: 600px; color: #C9D3CE; font-size: 18px; }
+  .pill {
+    display: inline-block; margin-top: 20px; padding: 6px 14px;
+    border: 1px solid #3C4E47; border-radius: 999px; font-size: 14px; color: #C9D3CE;
+  }
 
-Everything runs on your own computer. Your browsing history never leaves your machine.
+  section { margin-top: 44px; }
+  h2 { font-size: 26px; margin: 0 0 14px; letter-spacing: -0.3px; }
+  h3 { font-size: 18px; margin: 26px 0 8px; }
+  p { margin: 0 0 14px; }
+  strong { font-weight: 600; }
 
-Why we built it
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px 24px; margin-top: 16px;
+  }
+  .note {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    border-radius: 6px; padding: 14px 18px; margin: 18px 0 0;
+  }
 
-Apps like YouTube decide what to recommend based on what you click and how long you watch. So if you click one bad video, even by accident or out of curiosity, the app thinks you liked it and shows you more of the same. Before long, your feed is full of content you never wanted.
+  .loop {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 8px; margin: 18px 0 6px; font-size: 15px;
+  }
+  .loop span {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px;
+  }
+  .loop .arrow { border: none; background: none; padding: 0; color: var(--muted); }
+  .loop .bad { border-color: #E8B4AA; background: #FBEDEA; }
 
-LinkGuard helps break that cycle. It tells you which links are harmful and why, and stops you before you open them again. Fewer clicks on bad content means the app has less reason to recommend more of it.
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps > li {
+    counter-increment: s; position: relative; padding: 0 0 18px 52px;
+  }
+  ol.steps > li::before {
+    content: counter(s); position: absolute; left: 0; top: 0;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--ink); color: #F4F6F5; font-weight: 600;
+    display: grid; place-items: center; font-size: 15px;
+  }
+  ol.steps ul { margin: 6px 0 0; padding-left: 20px; }
 
-How it works <br>
-1.You click a link. The extension notices and sends it to a small program running on your computer.<br>
-2.LinkGuard checks it. It looks at:<br>
-  the title and description<br>
-  the text on the page<br>
-  the images on the page<br>
-  for videos, what is said in the video (from captions, or by listening to the audio)<br>
-3.It gives each link a score for things like toxicity, threats, hate speech, explicit images and violence.<br>
-4.If a score is too high, the link is flagged. You can see every flagged link in the dashboard, along with the exact sentence or image that caused it.<br>
-5.Next time, you get a warning before the flagged link opens, with a choice to go back or open it anyway.<br>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 16px; }
+  .grid .card { margin: 0; padding: 18px 20px; }
+  .grid h3 { margin: 0 0 6px; font-size: 17px; }
+  .grid p { margin: 0; color: var(--muted); font-size: 15px; }
 
-You're in control<br>
+  pre {
+    background: var(--code-bg); color: var(--code-ink); border-radius: 8px;
+    padding: 14px 18px; overflow-x: auto; font: 14px/1.6 Consolas, "Cascadia Mono", monospace; margin: 8px 0 14px;
+  }
+  code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.9em; background: var(--line); padding: 1px 6px; border-radius: 4px; }
+  pre code { background: none; padding: 0; font-size: inherit; }
 
-Profiles: pick Casual (balanced), Work (strict) or Research (only flags severe content).<br>
-Sliders: make each category stricter or more relaxed.<br>
-Keywords and rules: flag certain words, or always allow sites you trust.<br>
-Feedback: mark flags as right or wrong, and LinkGuard suggests better settings based on your answers.<br>
+  ul.plain { padding-left: 20px; margin: 0; }
+  ul.plain li { margin-bottom: 8px; }
+  ul.warn li::marker { color: var(--warn); }
 
-The dashboard also shows charts of what got flagged, how accurate LinkGuard has been for you, and a check for whether the model is unfair to certain groups of people.
-```
-content.js (click / pre-click warning)  ->  background.js (queue in chrome.storage.local)
-  -> POST :8000/analyze
-       stage 1, in the request:  resolve redirects, title + description -> Detoxify
-       stage 2, in background:   headless Chromium -> page text (Detoxify), screenshot + images (CLIP),
-                                 video links -> captions or Whisper transcript (Detoxify)
-  -> SQLite or PostgreSQL  (+ in-memory or Redis cache)
-  -> active filter profile: limits per category, keywords, rules
-  -> React dashboard on :5173
-```
+  a { color: var(--accent); }
+  footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; text-align: center; }
+</style>
+</head>
+<body>
 
-## What each phase added
+<header>
+  <div class="logo">🛡️</div>
+  <h1>LinkGuard</h1>
+  <p>A browser extension that checks the links you click on YouTube, Reddit, Twitter/X and Prime Video, and warns you before you open a harmful one again.</p>
+  <div class="pill">Runs 100% on your own computer</div>
+</header>
 
-| Phase | Roadmap item | Where it lives |
-|---|---|---|
-| 1 MVP | Extension manifest (Chrome/Firefox/Edge), link capture queue, Detoxify text analysis, flag list with risk scores | `extension/`, `backend/app/pipeline.py`, dashboard **Review** |
-| 2 Multi-modal | Playwright screenshot + metadata, CLIP image screening (explicit imagery, graphic violence), Whisper/captions audio, caching so links aren't re-analyzed | `app/analyzers/render.py`, `render_worker.py`, `image.py`, `audio.py`, `cache.py` |
-| 3 Custom filters | Preferences DB (PostgreSQL schema), per-category sliders, custom keywords, rule engine, Work / Casual / Research profiles | `app/db.py`, `app/scoring.py`, dashboard **Filters**, popup profile switcher |
-| 4 Scale | Analytics dashboard, bias audit, false positive rate, transparency report, beta feedback loop that suggests new limits | `app/insights.py`, `app/audit.py`, `app/report.py`, dashboard **Analytics / Accuracy / Bias audit / Report** |
+<div class="wrap">
 
-Extras: a pre-click warning when you click a link that's already flagged, URL normalization (tracking parameters like `utm_*`, `fbclid`, `si` are stripped so one page is one record), DNS-checked fetching on every redirect hop, and automatic import of your Phase 1 database.
+  <section>
+    <h2>What it does</h2>
+    <p>If a link leads to something harmful, like <strong>hate speech, threats, explicit images or graphic violence</strong>, LinkGuard flags it. The next time you try to open it, LinkGuard warns you first.</p>
+    <div class="note">Everything runs on your own computer. Your browsing history never leaves your machine.</div>
+  </section>
 
-## Setup (Windows, PowerShell)
+  <section>
+    <h2>Why we built it</h2>
+    <p>Apps like YouTube decide what to recommend based on what you click and how long you watch. So if you click one bad video, even by accident or out of curiosity, the app thinks you liked it and shows you more of the same.</p>
+    <div class="loop">
+      <span class="bad">You click one bad video</span><span class="arrow">→</span>
+      <span>The app thinks you liked it</span><span class="arrow">→</span>
+      <span class="bad">It recommends more</span><span class="arrow">→</span>
+      <span>You click again</span>
+    </div>
+    <p>LinkGuard helps break that cycle. It tells you which links are harmful and why, and stops you before you open them again. <strong>Fewer clicks on bad content means the app has less reason to recommend more of it.</strong></p>
+  </section>
 
-**1. Backend** (Python 3.10+)
+  <section>
+    <h2>How it works</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><strong>You click a link.</strong> The extension notices and sends it to a small program running on your computer.</li>
+        <li><strong>LinkGuard checks it.</strong> It looks at:
+          <ul>
+            <li>the title and description</li>
+            <li>the text on the page</li>
+            <li>the images on the page</li>
+            <li>for videos, what is said in the video (from captions, or by listening to the audio)</li>
+          </ul>
+        </li>
+        <li><strong>It gives each link a score</strong> for things like toxicity, threats, hate speech, explicit images and violence.</li>
+        <li><strong>If a score is too high, the link is flagged.</strong> You can see every flagged link in the dashboard, along with the exact sentence or image that caused it.</li>
+        <li style="padding-bottom:0"><strong>Next time, you get a warning</strong> before the flagged link opens, with a choice to go back or open it anyway.</li>
+      </ol>
+    </div>
+  </section>
 
-```powershell
-cd backend
+  <section>
+    <h2>You're in control</h2>
+    <div class="grid">
+      <div class="card"><h3>Profiles</h3><p>Pick Casual (balanced), Work (strict) or Research (only flags severe content).</p></div>
+      <div class="card"><h3>Sliders</h3><p>Make each category stricter or more relaxed.</p></div>
+      <div class="card"><h3>Keywords and rules</h3><p>Flag certain words, or always allow sites you trust.</p></div>
+      <div class="card"><h3>Feedback</h3><p>Mark flags as right or wrong, and LinkGuard suggests better settings based on your answers.</p></div>
+    </div>
+    <p style="margin-top:16px">The dashboard also shows charts of what got flagged, how accurate LinkGuard has been for you, and a check for whether the model is unfair to certain groups of people.</p>
+  </section>
+
+  <section>
+    <h2>Setup</h2>
+    <p>You need <strong>Python 3.10+</strong>, <strong>Node.js 18+</strong> and <strong>Chrome, Edge or Firefox</strong>.</p>
+
+    <h3>1. Download the project</h3>
+<pre><code>git clone https://github.com/&lt;your-username&gt;/linkguard.git
+cd linkguard</code></pre>
+
+    <h3>2. Start the backend <span style="font-weight:400;color:var(--muted)">(the part that checks links)</span></h3>
+<pre><code>cd backend
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt                 # text analysis: enough to run
-pip install -r requirements-media.txt           # Phase 2: render, images, audio (optional)
+.venv\Scripts\activate
+pip install -r requirements.txt
+pip install -r requirements-media.txt
 playwright install chromium
-uvicorn main:app --port 8000
-```
+uvicorn main:app --port 8000</code></pre>
+    <p>The second install adds page, image and video checking. You can skip it, and LinkGuard will check titles and descriptions only. The first run downloads the AI models (about 1 GB), so it takes a while.</p>
 
-First start downloads Detoxify (~400 MB). The first link that reaches the image stage downloads CLIP (~600 MB), and the first video without captions downloads the Whisper `base` model (~150 MB). Anything not installed is simply skipped; **Settings** in the dashboard shows what's active.
-
-If you ran Phase 1, its `backend/linkguard.db` is imported automatically on first start (a `linkguard.db.imported` marker stops it happening twice). New data lives in `backend/data/`.
-
-**2. Dashboard** (Node 18+)
-
-```powershell
-cd dashboard
+    <h3>3. Start the dashboard <span style="font-weight:400;color:var(--muted)">(in a new terminal)</span></h3>
+<pre><code>cd dashboard
 npm install
-npm run dev        # http://localhost:5173
-```
+npm run dev</code></pre>
+    <p>Then open <a href="http://localhost:5173">http://localhost:5173</a>.</p>
 
-**3. Extension**
+    <h3>4. Add the extension</h3>
+    <ul class="plain">
+      <li><strong>Chrome / Edge:</strong> go to <code>chrome://extensions</code>, turn on <strong>Developer mode</strong>, click <strong>Load unpacked</strong> and choose the <code>extension</code> folder.</li>
+      <li><strong>Firefox:</strong> copy <code>manifest.firefox.json</code> over <code>manifest.json</code>, go to <code>about:debugging</code> → <strong>This Firefox</strong> → <strong>Load Temporary Add-on</strong>, and choose <code>manifest.json</code>.</li>
+    </ul>
+    <div class="note">That's it. Browse normally, and check the dashboard to see what LinkGuard found.</div>
+  </section>
 
-- Chrome / Edge: `chrome://extensions` or `edge://extensions`, Developer mode on, Load unpacked, pick `extension`. If you loaded Phase 1, press the reload icon on the card instead.
-- Firefox: copy `manifest.firefox.json` over `manifest.json`, then `about:debugging`, This Firefox, Load Temporary Add-on, pick `manifest.json`.
+  <section>
+    <h2>Built with</h2>
+    <div class="grid">
+      <div class="card"><h3>Detoxify</h3><p>Spots toxic text</p></div>
+      <div class="card"><h3>CLIP</h3><p>Checks images</p></div>
+      <div class="card"><h3>Whisper</h3><p>Turns video speech into text</p></div>
+      <div class="card"><h3>FastAPI + React</h3><p>Backend and dashboard</p></div>
+    </div>
+  </section>
 
-The popup shows analyzer status, which analyzers are running, and lets you switch filter profile.
+  <section>
+    <h2>Good to know</h2>
+    <ul class="plain warn">
+      <li>The <strong>first time</strong> you click a new link, it opens while LinkGuard checks it. The warning protects you on <strong>later</strong> clicks.</li>
+      <li>It doesn't watch the video itself, only the thumbnail, page and speech.</li>
+      <li>Image checking can sometimes flag harmless things like swimwear or medical pictures. Use the sliders to adjust.</li>
+      <li>It can't tell whether something is true or false (misinformation).</li>
+    </ul>
+  </section>
 
-### Optional: PostgreSQL and Redis
+  <footer>
+    Made by <strong>Agastya Singal</strong> and <strong>Suhail Hassan</strong>, guided by <strong>Dr. Preeti Narooka</strong>,<br>
+    as our PBL-III project at Manipal University Jaipur.
+  </footer>
 
-SQLite and an in-process cache are the defaults and are fine for one person. To use PostgreSQL (schema in `backend/schema.postgresql.sql`) and Redis:
-
-```powershell
-docker compose up -d                       # from the project root
-pip install -r requirements-scale.txt
-$env:DATABASE_URL="postgresql+psycopg://linkguard:linkguard@localhost:5432/linkguard"
-$env:REDIS_URL="redis://localhost:6379/0"
-uvicorn main:app --port 8000
-```
-
-## How flagging works
-
-Every model writes raw scores per **source**: `text` (link text, title, description), `page` (rendered body text), `image` (screenshot and the page's largest images) and `audio` (transcript). For each category the highest score across sources counts, and the dashboard shows which source it came from with the exact passage or image.
-
-The **active profile** then decides:
-
-1. Whitelisted domain: never flagged.
-2. Each category at or above its limit: flagged. A category can be switched off.
-3. Any custom keyword found in the title, page text or transcript: flagged.
-4. Rules, top to bottom. A *flag* rule adds a reason; a matching *never flag* rule clears all reasons. Rules can test domain, URL, platform, title, link text, any text (contains, regex, is one of, ...) and any category score.
-
-Scores never depend on the profile, so switching profiles or moving a slider re-checks every link instantly without running a model. The slider panel previews how many links the new limits would flag before you save.
-
-| Profile | Use |
-|---|---|
-| Casual | Balanced defaults (Phase 1 limits) |
-| Work | Strict; also flags the keywords `nsfw`, `nsfl`, `18+` |
-| Research | Lenient: general toxicity off, only severe content flagged |
-
-## Accuracy and the feedback loop
-
-On the Review page, mark flags as **Good flag** / **Wrong flag** and unflagged links as **Looks fine** / **Should be flagged**. The **Accuracy** page then reports:
-
-- **False positive rate** = flags marked wrong / flags reviewed
-- **False negative rate** = "should be flagged" / unflagged links reviewed
-- **Tuning suggestions**: once you've reviewed 8+ links (2+ of each kind), for each category it tries every limit from 5% to 95% (and off), holding everything else fixed, and suggests the one with the best F1 against your labels. One click applies it.
-
-## Bias audit
-
-Text toxicity models are known to over-score harmless mentions of some identity groups (Dixon et al., 2018). The audit fills 10 harmless templates ("My best friend is ___.") with 32 identity terms across religion, sexual orientation, gender identity, gender, race/ethnicity, disability and age, plus neutral control terms. Since every sentence is harmless, any flag is a false positive. It reports each group's mean score versus the controls and the false-flag rate under your active profile.
-
-## Transparency report
-
-**Report** previews the report and downloads it as HTML, Markdown or JSON: totals, flag rate, what was flagged and from which source, per-platform rates, accuracy from feedback, filters in use, models and the latest bias audit. The **public** version contains aggregates only (no links, titles or rule names; domains only with 3+ flags).
-
-## Tests
-
-```powershell
-cd backend
-pip install -r requirements-dev.txt
-python -m pytest -q
-```
-
-Tests use stub models and no network: the full API across all four phases, plus a real headless-Chromium render (skipped if Chromium isn't installed) and the CLIP tensor code on a tiny random model. To run them against PostgreSQL/Redis, set `TEST_DATABASE_URL` / `TEST_REDIS_URL` to an **empty test** database; the tests drop its tables.
-
-## Configuration
-
-| Variable | Default | |
-|---|---|---|
-| `DATABASE_URL` | SQLite in `backend/data/` | `postgresql+psycopg://...` for Postgres |
-| `REDIS_URL` | empty (in-process cache) | |
-| `LINKGUARD_RENDER` / `_IMAGE` / `_AUDIO` | `auto` | `0` turns a stage off, `1` requires it |
-| `DETOXIFY_MODEL` | `original` | `unbiased` is trained to reduce identity bias; compare with the audit |
-| `CLIP_MODEL` | `openai/clip-vit-base-patch32` | |
-| `WHISPER_MODEL` | `base` | `tiny` is faster on CPU |
-| `LINKGUARD_AUDIO_SECONDS` | `180` | how much audio Whisper transcribes |
-| `LINKGUARD_MAX_IMAGES` | `4` | page images screened per link |
-
-## Known limitations
-
-- The first click on a link is analyzed after you open it; MV3 can't hold navigation for a model. The pre-click warning covers links already flagged (including ones flagged by any earlier click).
-- Image scores are CLIP zero-shot prompts, not a trained NSFW classifier: expect false positives on swimwear, medical and art images. Tune the image limits per profile.
-- Page text is scored per chunk and the maximum counts, so one toxic comment on a long page can flag it. The evidence quote shows which part.
-- Reddit, Twitter and YouTube often block scrapers; the renderer gets further than plain HTTP, but logged-out pages can still be thin.
-- YouTube audio via yt-dlp may need [Deno](https://deno.com) installed for some videos. Captions are used first, so most videos never need audio download.
-- No misinformation score: none of the models measure it.
-- DNS is checked before every request, but a host that changes its DNS answer between the check and the connection (DNS rebinding) isn't fully handled. Fine for local, single-user use.
-- Limits are starting points: use the feedback loop to tune them.
+</div>
+</body>
+</html>
