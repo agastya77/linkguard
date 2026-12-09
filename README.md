@@ -167,7 +167,7 @@ That's it. Browse normally, and check the dashboard to see what LinkGuard found.
 
 <div align="center">
 
-Made by **Agastya Singal, guided by **Dr. Preeti Narooka**<br>
+Made by **Agastya Singal**, guided by **Dr. Preeti Narooka**<br>
 
 
 </div>
